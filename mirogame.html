@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>보물찾기 미로게임 — NEON RELIC</title>
+<style>
+  :root{--ink:#e8fff2;--green:#62ff9b;--cyan:#55e7ff;--gold:#ffd54a;--red:#ff5577;--panel:#07120f;--line:#173c31}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%;background:#020705;color:var(--ink);font-family:"Courier New",monospace;overflow-x:hidden}
+  body{display:grid;place-items:center;padding:14px;min-height:100dvh}
+  .cabinet{width:min(940px,100%);border:3px solid #275d4d;border-radius:18px;background:linear-gradient(#0b1814,#040a08);box-shadow:0 0 0 5px #020403,0 0 38px #1aff8950,inset 0 0 30px #000;padding:14px;position:relative}
+  .brand{text-align:center;letter-spacing:.2em;color:var(--gold);font-weight:900;font-size:clamp(18px,4vw,31px);text-shadow:3px 3px #7c321a,0 0 12px #ffb000;margin:2px 0 10px}
+  .hud{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:9px}
+  .stat{background:#07100d;border:1px solid var(--line);padding:7px 4px;text-align:center;font-size:clamp(10px,2vw,14px);box-shadow:inset 0 0 9px #000}
+  .stat b{display:block;color:var(--green);font-size:clamp(13px,2.6vw,19px);margin-top:3px}
+  .screen{position:relative;background:#000;border:4px solid #102c24;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 30px #000}
+  canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+  /* CRT: 주사선, 비네팅, 은은한 화면 떨림 */
+  .screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0005 4px),radial-gradient(circle,#0000 52%,#000b 100%);mix-blend-mode:multiply}
+  .screen:before{content:"";position:absolute;inset:-5%;pointer-events:none;background:linear-gradient(90deg,#f001,#0f01,#00f1);animation:flicker .12s infinite;opacity:.18}
+  @keyframes flicker{50%{opacity:.08;transform:translateY(1px)}}
+  .overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#020907de;z-index:3}
+  .overlay.hidden{display:none}.card{max-width:560px}.card h1{color:var(--gold);font-size:clamp(25px,7vw,50px);margin:0 0 8px;text-shadow:4px 4px #7c321a}.card p{line-height:1.55;color:#b9e8d0}.legend{font-size:13px;color:#91caae;margin:13px 0}
+  button{font:700 15px "Courier New",monospace;color:#021009;background:var(--green);border:0;border-bottom:4px solid #168e4b;padding:11px 20px;cursor:pointer;box-shadow:0 0 12px #35ff7770}button:active{transform:translateY(3px);border-bottom-width:1px}
+  .bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.tip{color:#79a990;font-size:12px;line-height:1.4}.sound{padding:8px 11px;background:#152c25;color:var(--ink);border-bottom-color:#08130f;box-shadow:none}
+  .mobile{display:none;grid-template-columns:repeat(4,58px);grid-template-rows:repeat(2,52px);gap:7px;justify-content:center;margin-top:13px}.mobile button{padding:0;font-size:23px;border-radius:5px;touch-action:none}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.attack{grid-column:4;grid-row:1/3;background:#ff5577;border-bottom-color:#8e1630;font-size:15px!important}
+  @media(max-width:700px),(pointer:coarse){body{padding:5px;align-items:start}.cabinet{padding:8px;border-radius:10px}.hud{grid-template-columns:repeat(3,1fr)}.mobile{display:grid}.tip{display:none}.brand{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<main class="cabinet">
+  <div class="brand">◆ NEON RELIC ◆</div>
+  <section class="hud" aria-label="게임 정보">
+    <div class="stat">점수<b id="score">00000</b></div><div class="stat">레벨<b id="level">01</b></div><div class="stat">시간<b id="time">60</b></div>
+    <div class="stat">보물<b id="treasure">0/0</b></div><div class="stat">열쇠<b id="keys">0</b></div><div class="stat">탄약<b id="ammo">--</b></div><div class="stat">목숨<b id="lives">♥♥♥</b></div>
+  </section>
+  <div class="screen">
+    <canvas id="game" width="800" height="560" aria-label="보물찾기 미로"></canvas>
+    <div class="overlay" id="overlay"><div class="card"><h1 id="title">NEON RELIC</h1><p id="message">미로에 숨겨진 보물을 모두 모으고 출구로 탈출하세요.<br>블래스터를 찾아 붉은 수호자와 싸우세요!</p><div class="legend">◆ 보물　⚿ 열쇠　⌁ 블래스터　▥ 탄약　▲ 수호자</div><button id="start">탐험 시작</button></div></div>
+  </div>
+  <div class="bottom"><div class="tip">이동: 방향키 / WASD　·　공격: SPACE　·　P: 일시정지　·　문은 열쇠 보유 시 자동 개방</div><button class="sound" id="sound">SOUND: ON</button></div>
+  <div class="mobile" aria-label="모바일 조작"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button><button class="attack" id="attack">FIRE<br>●</button></div>
+</main>
+<script>
+/* ================================================================
+   NEON RELIC — 외부 라이브러리·이미지 없이 동작하는 단일 HTML 게임
+   타일 코드: 0 길, 1 벽, 2 문, 3 출구
+   ================================================================ */
+(() => {
+  'use strict';
+  const canvas=document.querySelector('#game'), ctx=canvas.getContext('2d');
+  const ui={score:$('#score'),level:$('#level'),time:$('#time'),treasure:$('#treasure'),keys:$('#keys'),ammo:$('#ammo'),lives:$('#lives'),overlay:$('#overlay'),title:$('#title'),message:$('#message'),start:$('#start'),sound:$('#sound')};
+  let map=[],cols=21,rows=15,tile=32,ox=0,oy=0,player,enemies=[],treasures=[],keyItems=[],weapons=[],ammoItems=[],doors=[],exit,shot=null;
+  let score=0,level=1,time=60,lives=3,collected=0,totalTreasure=0,running=false,paused=false,last=0,acc=0,enemyAcc=0,soundOn=true,audio=null;
+  function $(s){return document.querySelector(s)}
+  const rnd=n=>Math.floor(Math.random()*n), same=(a,b)=>a.x===b.x&&a.y===b.y;
+
+  /* 홀수 좌표를 방으로 삼고 DFS로 벽을 뚫어 항상 연결된 랜덤 미로 생성 */
+  function generateMaze(){
+    cols=Math.min(27,19+level*2); if(cols%2===0)cols++; rows=Math.min(19,13+Math.floor(level/2)*2); if(rows%2===0)rows++;
+    map=Array.from({length:rows},()=>Array(cols).fill(1)); const stack=[{x:1,y:1}]; map[1][1]=0;
+    while(stack.length){const c=stack.at(-1); const ds=[[2,0],[-2,0],[0,2],[0,-2]].sort(()=>Math.random()-.5); let next=null;
+      for(const [dx,dy] of ds){const x=c.x+dx,y=c.y+dy;if(x>0&&y>0&&x<cols-1&&y<rows-1&&map[y][x]===1){next={x,y,wx:c.x+dx/2,wy:c.y+dy/2};break}}
+      if(next){map[next.wy][next.wx]=map[next.y][next.x]=0;stack.push({x:next.x,y:next.y})}else stack.pop();
+    }
+    player={x:1,y:1,keys:0,inv:0,weapon:false,ammo:0,face:{x:1,y:0}}; shot=null; exit=farthestFrom(player); map[exit.y][exit.x]=3;
+    // 출구 방향의 길목 일부를 문으로 만들되 시작점 바로 옆은 피한다.
+    doors=[]; let path=shortestPath(player,exit); const doorCount=Math.min(3,1+Math.floor(level/3)),doorIndexes=[];
+    for(let i=0;i<doorCount;i++){const idx=Math.floor(path.length*(.45+i*.4/doorCount));const p=path[Math.min(path.length-2,idx)];if(p&&manhattan(p,player)>4){map[p.y][p.x]=2;doors.push(p);doorIndexes.push(idx)}}
+    const free=getFree().filter(p=>manhattan(p,player)>5&&!same(p,exit)&&map[p.y][p.x]===0);
+    // 각 문의 앞쪽 주 경로에 열쇠를 배치해 어떤 랜덤 미로도 반드시 해결 가능하게 한다.
+    keyItems=doorIndexes.map((idx,i)=>path[Math.max(2,(i?doorIndexes[i-1]+2:3),idx-3)]).filter(Boolean);
+    const keySet=new Set(keyItems.map(p=>p.x+','+p.y)); let itemFree=free.filter(p=>!keySet.has(p.x+','+p.y));
+    // 블래스터는 첫 문 전에 찾을 수 있게 주 경로 초반에, 탄약은 미로 곳곳에 둔다.
+    const weaponSpot=path[Math.max(3,Math.floor((doorIndexes[0]||path.length*.6)*.45))];
+    weapons=weaponSpot?[weaponSpot]:[]; const weaponSet=new Set(weapons.map(p=>p.x+','+p.y));
+    itemFree=itemFree.filter(p=>!weaponSet.has(p.x+','+p.y)); shuffle(itemFree);
+    ammoItems=itemFree.splice(0,Math.min(4,1+Math.floor(level/2)));
+    shuffle(itemFree); totalTreasure=Math.min(8,3+level); treasures=itemFree.splice(0,totalTreasure);
+    // 문이 없는 극초기 예외를 위한 여분 열쇠(현재 설계에서는 보통 사용되지 않음)
+    if(!keyItems.length&&itemFree.length)keyItems=[itemFree.shift()];
+    const occupied=new Set([...treasures,...keyItems,...weapons,...ammoItems].map(p=>p.x+','+p.y));
+    enemies=itemFree.filter(p=>!occupied.has(p.x+','+p.y)).splice(0,Math.min(7,1+level)).map((p,i)=>({...p,phase:i})); collected=0;
+    resizeCanvas(); updateUI();
+  }
+  function getFree(){const a=[];for(let y=1;y<rows-1;y++)for(let x=1;x<cols-1;x++)if(map[y][x]===0)a.push({x,y});return a}
+  function shuffle(a){for(let i=a.length-1;i;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+  function manhattan(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y)}
+  function neighbors(p,allowDoor=true){return [[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>({x:p.x+dx,y:p.y+dy})).filter(q=>q.x>=0&&q.y>=0&&q.x<cols&&q.y<rows&&map[q.y][q.x]!==1&&(allowDoor||map[q.y][q.x]!==2))}
+  function farthestFrom(start){const q=[start],seen=new Set([start.x+','+start.y]);let far=start;while(q.length){far=q.shift();for(const n of neighbors(far)){const k=n.x+','+n.y;if(!seen.has(k)){seen.add(k);q.push(n)}}}return {...far}}
+  function shortestPath(a,b){const q=[a],prev=new Map(),seen=new Set([a.x+','+a.y]);while(q.length){const c=q.shift();if(same(c,b)){const path=[];let k=c.x+','+c.y;while(k){const [x,y]=k.split(',').map(Number);path.unshift({x,y});k=prev.get(k)}return path}for(const n of neighbors(c)){const k=n.x+','+n.y;if(!seen.has(k)){seen.add(k);prev.set(k,c.x+','+c.y);q.push(n)}}}return []}
+
+  function resizeCanvas(){tile=Math.floor(Math.min(800/cols,560/rows));canvas.width=800;canvas.height=560;ox=Math.floor((800-cols*tile)/2);oy=Math.floor((560-rows*tile)/2)}
+  function startGame(reset=true){if(reset){score=0;level=1;lives=3}time=60+Math.min(25,level*3);generateMaze();running=true;paused=false;ui.overlay.classList.add('hidden');last=performance.now();beep(520,.08);requestAnimationFrame(loop)}
+  function nextLevel(){running=false;score+=Math.floor(time)*20+level*500;level++;time=60+Math.min(25,level*3);generateMaze();show('LEVEL '+level,'더 깊은 유적이 열렸습니다.<br>수호자가 더 빠르게 움직입니다.','계속 탐험',()=>{running=true;last=performance.now();requestAnimationFrame(loop)});beep(880,.18)}
+  function gameOver(reason){running=false;show('GAME OVER',reason+'<br>최종 점수: '+String(score).padStart(5,'0'),'다시 시작',()=>startGame(true));beep(110,.5)}
+  function show(title,msg,button,fn){ui.title.textContent=title;ui.message.innerHTML=msg;ui.start.textContent=button;ui.overlay.classList.remove('hidden');ui.start.onclick=()=>{ui.overlay.classList.add('hidden');fn()}}
+
+  /* 플레이어 이동: 벽 충돌, 열쇠 소모, 아이템 수집과 출구 판정 */
+  function move(dx,dy){if(!running||paused)return;player.face={x:dx,y:dy};const nx=player.x+dx,ny=player.y+dy;if(nx<0||ny<0||nx>=cols||ny>=rows||map[ny][nx]===1){beep(90,.025);return}
+    if(map[ny][nx]===2){if(player.keys<1){beep(140,.1);flash('열쇠가 필요합니다!');return}player.keys--;map[ny][nx]=0;score+=150;beep(650,.1)}
+    player.x=nx;player.y=ny;collect();if(map[ny][nx]===3){if(collected===totalTreasure)nextLevel();else flash('보물을 모두 찾아야 합니다!')}checkEnemy();updateUI()}
+  function collect(){let i=treasures.findIndex(p=>same(p,player));if(i>=0){treasures.splice(i,1);collected++;score+=100+level*20;beep(920,.08)}i=keyItems.findIndex(p=>same(p,player));if(i>=0){keyItems.splice(i,1);player.keys++;score+=50;beep(680,.07)}i=weapons.findIndex(p=>same(p,player));if(i>=0){weapons.splice(i,1);player.weapon=true;player.ammo+=8;score+=100;flash('플라즈마 블래스터 획득!');beep(760,.15)}i=ammoItems.findIndex(p=>same(p,player));if(i>=0){ammoItems.splice(i,1);player.ammo+=5;score+=30;flash('에너지 셀 +5');beep(580,.1)}}
+  /* 바라보는 직선 방향으로 최대 6칸 발사. 벽과 닫힌 문은 광선을 막는다. */
+  function attack(){if(!running||paused)return;if(!player.weapon){flash('먼저 블래스터를 찾으세요!');beep(100,.08);return}if(player.ammo<=0){flash('탄약이 없습니다!');beep(80,.12);return}player.ammo--;let x=player.x,y=player.y,end={x,y},hit=-1;for(let r=0;r<6;r++){x+=player.face.x;y+=player.face.y;if(x<0||y<0||x>=cols||y>=rows||map[y][x]===1||map[y][x]===2)break;end={x,y};hit=enemies.findIndex(e=>e.x===x&&e.y===y);if(hit>=0)break}shot={from:{x:player.x,y:player.y},to:end,until:performance.now()+120};if(hit>=0){enemies.splice(hit,1);score+=300+level*40;flash('수호자 제거!');beep(980,.12)}else beep(420,.07);updateUI()}
+  function checkEnemy(){if(player.inv>0)return;if(enemies.some(e=>same(e,player))){lives--;player.inv=1.5;score=Math.max(0,score-200);beep(120,.25);if(lives<=0)return gameOver('수호자에게 붙잡혔습니다!');player.x=1;player.y=1;flash('수호자에게 발각!');updateUI()}}
+
+  /* 적 AI: BFS 최단 경로 추적. 멀리 있으면 일부 확률로 무작위 순찰 */
+  function moveEnemies(){for(const e of enemies){let opts=neighbors(e,false).filter(n=>!enemies.some(o=>o!==e&&same(o,n)));if(!opts.length)continue;let choice;if(manhattan(e,player)<7+level||Math.random()<.58){const q=[e],prev=new Map(),seen=new Set([e.x+','+e.y]);let found=false;while(q.length&&!found){const c=q.shift();for(const n of neighbors(c,false)){const k=n.x+','+n.y;if(seen.has(k))continue;seen.add(k);prev.set(k,c.x+','+c.y);if(same(n,player)){let cur=k,parent=prev.get(cur);while(parent&&parent!==e.x+','+e.y){cur=parent;parent=prev.get(cur)}const [x,y]=cur.split(',').map(Number);choice={x,y};found=true;break}q.push(n)}}}if(!choice)choice=opts[rnd(opts.length)];e.x=choice.x;e.y=choice.y}checkEnemy()}
+
+  function update(dt){time-=dt;player.inv=Math.max(0,player.inv-dt);enemyAcc+=dt;const pace=Math.max(.18,.58-level*.035);if(enemyAcc>=pace){enemyAcc=0;moveEnemies()}if(time<=0){time=0;gameOver('시간이 모두 끝났습니다!')}updateUI()}
+  function loop(t){if(!running)return;const dt=Math.min(.1,(t-last)/1000);last=t;if(!paused)update(dt);draw(t);if(running)requestAnimationFrame(loop)}
+  function updateUI(){ui.score.textContent=String(score).padStart(5,'0');ui.level.textContent=String(level).padStart(2,'0');ui.time.textContent=Math.ceil(time);ui.time.style.color=time<11?'#ff5577':'';ui.treasure.textContent=collected+'/'+totalTreasure;ui.keys.textContent=player?.keys||0;ui.ammo.textContent=player?.weapon?player.ammo:'--';ui.lives.textContent='♥'.repeat(lives)+'♡'.repeat(3-lives)}
+  let toast='',toastUntil=0;function flash(s){toast=s;toastUntil=performance.now()+1100}
+
+  /* 모든 그래픽은 Canvas의 단순 도형으로 그려 픽셀아트 느낌을 유지 */
+  function draw(now){ctx.fillStyle='#020806';ctx.fillRect(0,0,800,560);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const px=ox+x*tile,py=oy+y*tile,v=map[y][x];if(v===1){ctx.fillStyle=(x+y)%2?'#123a2d':'#174b39';ctx.fillRect(px,py,tile,tile);ctx.fillStyle='#21634a';ctx.fillRect(px+2,py+2,tile-4,3);ctx.fillStyle='#082219';ctx.fillRect(px+tile-4,py+5,3,tile-5)}else{ctx.fillStyle=(x+y)%2?'#07140f':'#091a14';ctx.fillRect(px,py,tile,tile);ctx.fillStyle='#10271e';ctx.fillRect(px+tile/2,py+tile/2,2,2)}if(v===2)drawDoor(px,py);if(v===3)drawExit(px,py,now)}
+    for(const p of treasures)drawTreasure(p,now);for(const p of keyItems)drawKey(p,now);for(const p of weapons)drawWeapon(p,now);for(const p of ammoItems)drawAmmo(p,now);for(const e of enemies)drawEnemy(e,now);if(shot&&now<shot.until)drawShot();if(!(player.inv>0&&Math.floor(now/90)%2))drawPlayer(now);
+    if(paused){ctx.fillStyle='#000b';ctx.fillRect(0,0,800,560);centerText('PAUSED',50,'#ffd54a',270);centerText('P 키로 계속',18,'#b9e8d0',310)}if(now<toastUntil){ctx.fillStyle='#000c';ctx.fillRect(220,20,360,42);centerText(toast,17,'#ffd54a',47)}}
+  function at(p){return{x:ox+p.x*tile,y:oy+p.y*tile}}
+  function drawTreasure(p,t){const{x,y}=at(p),b=Math.sin(t/130)*2;ctx.fillStyle='#ffb52e';ctx.fillRect(x+tile*.22,y+tile*.42+b,tile*.56,tile*.38);ctx.fillStyle='#fff075';ctx.fillRect(x+tile*.3,y+tile*.34+b,tile*.4,tile*.14);ctx.fillStyle='#7d4615';ctx.fillRect(x+tile*.45,y+tile*.51+b,tile*.12,tile*.18)}
+  function drawKey(p,t){const{x,y}=at(p),b=Math.sin(t/170)*2;ctx.strokeStyle='#ffe66b';ctx.lineWidth=Math.max(3,tile*.12);ctx.beginPath();ctx.arc(x+tile*.36,y+tile*.4+b,tile*.16,0,7);ctx.moveTo(x+tile*.5,y+tile*.51+b);ctx.lineTo(x+tile*.77,y+tile*.76+b);ctx.moveTo(x+tile*.64,y+tile*.64+b);ctx.lineTo(x+tile*.73,y+tile*.55+b);ctx.stroke()}
+  function drawWeapon(p,t){const{x,y}=at(p),b=Math.sin(t/140)*2;ctx.fillStyle='#59f7ff';ctx.fillRect(x+tile*.18,y+tile*.39+b,tile*.6,tile*.18);ctx.fillStyle='#ff55d9';ctx.fillRect(x+tile*.58,y+tile*.55+b,tile*.16,tile*.2);ctx.fillStyle='#efffff';ctx.fillRect(x+tile*.12,y+tile*.43+b,tile*.14,tile*.1)}
+  function drawAmmo(p,t){const{x,y}=at(p),b=Math.sin(t/180)*2;ctx.fillStyle='#a855ff';ctx.fillRect(x+tile*.28,y+tile*.25+b,tile*.44,tile*.55);ctx.fillStyle='#f5d5ff';ctx.fillRect(x+tile*.4,y+tile*.34+b,tile*.2,tile*.08);ctx.fillRect(x+tile*.47,y+tile*.3+b,tile*.06,tile*.32)}
+  function drawShot(){const a=at(shot.from),b=at(shot.to);ctx.strokeStyle='#eaffff';ctx.lineWidth=Math.max(3,tile*.12);ctx.shadowColor='#55e7ff';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(a.x+tile/2,a.y+tile/2);ctx.lineTo(b.x+tile/2,b.y+tile/2);ctx.stroke();ctx.shadowBlur=0}
+  function drawDoor(x,y){ctx.fillStyle='#713e25';ctx.fillRect(x+3,y+1,tile-6,tile-2);ctx.fillStyle='#ad6c36';for(let i=7;i<tile;i+=9)ctx.fillRect(x+i,y+2,3,tile-4);ctx.fillStyle='#ffd54a';ctx.fillRect(x+tile*.7,y+tile*.5,3,3)}
+  function drawExit(x,y,t){ctx.fillStyle='#102b42';ctx.fillRect(x+4,y+2,tile-8,tile-2);ctx.fillStyle=Math.floor(t/250)%2?'#55e7ff':'#baffff';ctx.fillRect(x+tile*.25,y+tile*.25,tile*.5,tile*.58)}
+  function drawPlayer(t){const{x,y}=at(player),f=Math.floor(t/120)%2;ctx.fillStyle='#55e7ff';ctx.fillRect(x+tile*.27,y+tile*.2,tile*.46,tile*.5);ctx.fillStyle='#caffff';ctx.fillRect(x+tile*.36,y+tile*.28,4,4);ctx.fillRect(x+tile*.57,y+tile*.28,4,4);ctx.fillStyle='#1683a3';ctx.fillRect(x+tile*(f?.2:.3),y+tile*.68,tile*.2,tile*.18);ctx.fillRect(x+tile*(f?.6:.5),y+tile*.68,tile*.2,tile*.18)}
+  function drawEnemy(e,t){const{x,y}=at(e),b=Math.sin(t/120+e.phase)*2;ctx.fillStyle='#ff4167';ctx.fillRect(x+tile*.19,y+tile*.25+b,tile*.62,tile*.56);ctx.fillStyle='#ffb3c0';ctx.fillRect(x+tile*.3,y+tile*.35+b,4,4);ctx.fillRect(x+tile*.6,y+tile*.35+b,4,4);ctx.fillStyle='#6b1028';ctx.fillRect(x+tile*.28,y+tile*.68+b,tile*.15,tile*.13);ctx.fillRect(x+tile*.57,y+tile*.68+b,tile*.15,tile*.13)}
+  function centerText(s,size,color,y){ctx.font=`bold ${size}px Courier New`;ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(s,400,y);ctx.textAlign='left'}
+
+  /* Web Audio로 짧은 8비트 효과음 생성 (외부 음원 없음) */
+  function beep(freq,dur){if(!soundOn)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=freq;g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch(e){}}
+  const dirs={ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowRight:[1,0],d:[1,0],D:[1,0]};
+  addEventListener('keydown',e=>{if(dirs[e.key]){e.preventDefault();move(...dirs[e.key])}if(e.code==='Space'){e.preventDefault();attack()}if(e.key.toLowerCase()==='p'&&running){paused=!paused;last=performance.now();flash(paused?'일시정지':'탐험 계속')}});
+  document.querySelectorAll('[data-dir]').forEach(b=>{const d={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();move(...d)})});
+  $('#attack').addEventListener('pointerdown',e=>{e.preventDefault();attack()});
+  ui.sound.onclick=()=>{soundOn=!soundOn;ui.sound.textContent='SOUND: '+(soundOn?'ON':'OFF');if(soundOn)beep(500,.08)};ui.start.onclick=()=>startGame(true);
+  // 시작 화면 뒤에 미로 미리보기 표시
+  time=60;generateMaze();draw(0);
+})();
+</script>
+</body>
+</html>
