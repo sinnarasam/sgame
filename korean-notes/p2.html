@@ -1,0 +1,110 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>
+<div class="page">
+ <div class="marg a"></div><div class="marg b"></div>
+ <div class="toprule a"></div><div class="toprule b"></div>
+ <div class="pageno">페이지 <b>2</b></div>
+ <div class="body">
+
+  <div class="h1wrap"><h1>AI 에이전트의 작동 방식</h1>
+    <span class="wavy" data-w="700" data-c="#dc2733" data-amp="3.5" data-step="13"></span></div>
+
+  <div class="sec"><span class="st">★</span><div>
+    <p style="font-size:23px">AI 에이전트는 환경과 상호작용하며 목표를 달성하기 위해<br>
+    <span class="c-p">연속적인 루프</span>를 따르며 <span class="c-g">환경</span>과 주고받습니다.</p></div></div>
+
+  <div style="position:relative;margin-top:6px">
+   <div class="row" style="align-items:stretch">
+    <div style="flex:1">
+      <div class="center" style="margin-bottom:4px"><span class="num" style="display:inline-flex">1</span></div>
+      <div class="box bx-b tint-b center" style="height:82px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:20px;white-space:nowrap" class="c-b">입력 / 관찰</div></div>
+      <p class="tiny center" style="margin-top:6px">에이전트가 환경을<br>인지합니다<br>(텍스트, 데이터,<br>센서 등).</p>
+    </div>
+    <span class="arw" data-w="30" style="align-self:flex-start;margin-top:66px"></span>
+    <div style="flex:1">
+      <div class="center" style="margin-bottom:4px"><span class="num" style="display:inline-flex;border-color:var(--pink);color:var(--pink)">2</span></div>
+      <div class="box bx-k tint-k center" style="height:82px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:20px;white-space:nowrap" class="c-k">추론 / 사고</div></div>
+      <p class="tiny center" style="margin-top:6px">모델(LLM)을<br>사용해 이해하고<br>추론합니다.</p>
+    </div>
+    <span class="arw" data-w="30" style="align-self:flex-start;margin-top:66px"></span>
+    <div style="flex:1">
+      <div class="center" style="margin-bottom:4px"><span class="num" style="display:inline-flex;border-color:var(--green);color:var(--green)">3</span></div>
+      <div class="box bx-g tint-g center" style="height:82px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:20px;white-space:nowrap" class="c-g">결정 / 계획</div></div>
+      <p class="tiny center" style="margin-top:6px">다음에 무엇을 할지<br>정하고, 필요하면<br>계획을 세웁니다.</p>
+    </div>
+    <span class="arw" data-w="30" style="align-self:flex-start;margin-top:66px"></span>
+    <div style="flex:1">
+      <div class="center" style="margin-bottom:4px"><span class="num" style="display:inline-flex;border-color:var(--purple);color:var(--purple)">4</span></div>
+      <div class="box bx-v tint-v center" style="height:82px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:20px;white-space:nowrap" class="c-p">행동</div></div>
+      <p class="tiny center" style="margin-top:6px">도구를 사용하거나<br>응답하여<br>행동합니다.</p>
+    </div>
+    <span class="arw" data-w="30" style="align-self:flex-start;margin-top:66px"></span>
+    <div style="flex:1">
+      <div class="center" style="margin-bottom:4px"><span class="num" style="display:inline-flex;border-color:var(--orange);color:var(--orange)">5</span></div>
+      <div class="box bx-o tint-o center" style="height:82px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:20px;white-space:nowrap" class="c-o">피드백 / 결과</div></div>
+      <p class="tiny center" style="margin-top:6px">환경이 새로운<br>정보나 결과로<br>응답합니다.</p>
+    </div>
+   </div>
+   <div style="position:relative;height:58px;margin-top:2px">
+     <svg width="100%" height="58" viewBox="0 0 940 58" preserveAspectRatio="none" style="display:block">
+       <path d="M62 2 L62 34 Q62 46 76 46 L330 46" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+       <path d="M56 16 L62 2 L68 16 Z" fill="#111"/>
+       <path d="M878 2 L878 34 Q878 46 864 46 L612 46" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+       <path d="M872 16 L878 2 L884 16 Z" fill="#111"/>
+     </svg>
+     <div class="cloud" data-c="#e8b820" data-f="#fffcec" data-r="13" style="position:absolute;left:33%;right:33%;top:16px;padding:8px 20px">
+       <div class="ct center" style="font-size:21px">목표가 달성될 때까지 반복</div></div>
+   </div>
+  </div>
+
+  <div class="sec" style="margin-top:2px"><span class="st">★</span><div>
+    <h2>핵심 포인트</h2><span class="uline" data-w="180" data-c="#2452d6"></span></div></div>
+  <div style="position:relative">
+    <img class="d" src="doodles/robot.png" style="position:absolute;right:2px;top:-14px;height:96px">
+    <p style="padding-left:14px"><span class="c-p">⇒</span> 이 루프(<span class="c-b">관찰</span> → <span class="c-k">사고</span> → <span class="c-g">행동</span> → <span class="c-p">학습</span>)가 AI 에이전트의 심장입니다.</p>
+    <p style="padding-left:14px"><span class="c-p">⇒</span> 에이전트는 <span class="c-o">피드백</span>으로부터 학습하며 계속 <span class="c-g">개선</span>됩니다.</p>
+  </div>
+
+  <div class="box dash bx-v" style="margin-top:10px;display:flex;gap:10px;align-items:center;padding:10px 16px">
+    <img class="d" src="doodles/bulb_sm.png" style="height:76px;flex:none">
+    <div>
+      <p>AI 에이전트를 사람처럼 생각해 보세요 —</p>
+      <p><span class="c-b">관찰</span>하고, <span class="c-k">사고</span>하고, <span class="c-g">결정</span>하고, <span class="c-p">행동</span>하고, <span class="c-o">경험에서 학습</span>합니다.</p>
+    </div>
+  </div>
+
+  <div class="sec"><span class="st">★</span><div>
+    <h2>예시</h2><span class="uline" data-w="90" data-c="#2452d6"></span></div></div>
+  <div style="display:flex;gap:6px;align-items:flex-start">
+    <img class="d" src="doodles/cart.png" style="height:140px;flex:none;margin-top:14px">
+    <div style="flex:1">
+      <p style="margin-bottom:2px">AI 에이전트에게 요청합니다 : <span class="c-b">「 40,000루피 이하로 최고의 노트북을 찾아줘. 」</span></p>
+      <ul class="small">
+        <li class="b"><span class="c-b" style="display:inline-block;width:78px">관찰</span>: 요청을 읽습니다.</li>
+        <li><span class="c-k" style="display:inline-block;width:78px">사고</span>: 요구사항을 이해하고 사양과 가격을 비교합니다.</li>
+        <li class="g"><span class="c-g" style="display:inline-block;width:78px">행동</span>: 웹사이트를 검색하고 결과를 필터링합니다.</li>
+        <li class="o"><span class="c-o" style="display:inline-block;width:78px">피드백</span>: 데이터를 얻습니다 (가격, 평점, 리뷰).</li>
+        <li class="v"><span class="c-p" style="display:inline-block;width:78px">반복</span>: 결과를 다듬어 최적의 추천을 제공합니다.</li>
+      </ul>
+    </div>
+    <img class="d" src="doodles/laptop.png" style="height:120px;flex:none;align-self:flex-end">
+  </div>
+
+  <div class="sec g"><span class="st">★</span><div>
+    <h2>왜 중요한가?</h2><span class="wavy" data-w="215" data-c="#128a3c" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;align-items:flex-start">
+    <ul class="chk" style="flex:1;padding-left:24px">
+      <li>에이전트를 <span class="c-p">자율적</span>이고 <span class="c-g">목표 지향적</span>으로 만듭니다.</li>
+      <li>복잡한 작업을 <span class="c-k">단계별</span>로 처리할 수 있게 합니다.</li>
+      <li>시간이 지날수록 <span class="c-b">적응</span>하고 <span class="c-o">개선</span>하게 합니다.</li>
+    </ul>
+    <img class="d" src="doodles/target.png" style="height:112px;flex:none;margin-right:20px">
+  </div>
+
+ </div>
+</div>
+<script src="helpers.js"></script></body></html>

@@ -1,0 +1,153 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+table.stm td,table.stm th{border:1.6px solid var(--navy);padding:3px 10px;font-size:18px}
+.page .sec{margin-top:6px;margin-bottom:3px}
+.page .body{zoom:.958}
+.page h2{font-size:26px}
+.page p,.page li{font-size:20px;line-height:1.42}
+.page .small{font-size:18.5px;line-height:1.36}
+.page .mini{font-size:16.2px;line-height:1.3}
+.page li{margin:2px 0}
+.page .stm td,.page .stm th{padding:2px 10px;font-size:17.5px}
+table.stm th{background:#f7f5ff;text-align:center;font-weight:400}
+.mini{font-size:18px;line-height:1.35}
+</style></head><body>
+<div class="page">
+ <div class="marg a"></div><div class="marg b"></div>
+ <div class="toprule a"></div><div class="toprule b"></div>
+ <div class="pageno">페이지 <b>6</b></div>
+ <div class="body">
+
+  <div class="h1wrap"><h1>AI 에이전트의 메모리</h1>
+    <img class="d" src="doodles/robot.png" style="position:absolute;left:560px;top:0;height:92px">
+    <span class="wavy" data-w="530" data-c="#dc2733" data-amp="3.5" data-step="13"></span></div>
+
+  <div class="sec" style="margin-top:8px"><span class="st">★</span><div>
+    <h2>메모리가 왜 중요한가?</h2><span class="wavy" data-w="300" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;align-items:flex-start">
+    <ul class="small" style="flex:1;padding-left:26px">
+      <li>메모리가 없으면 에이전트는 매 단계마다 모든 것을 <span class="c-o">잊습니다</span>.</li>
+      <li>메모리는 에이전트가 <span class="c-g">맥락</span>을 이해하고 응답을 <span class="c-p">개인화</span>하며,<br>시간이 지날수록 더 나은 결정을 내리도록 돕습니다.</li>
+      <li>과거 경험으로부터 <span class="c-b">학습</span>할 수 있게 합니다.</li>
+    </ul>
+    <img class="d" src="doodles/brain_big.png" style="height:84px;flex:none">
+    <div class="center" style="flex:none;width:200px">
+      <div class="c-g" style="font-size:22px">메모리</div>
+      <div class="c-n" style="font-size:22px">=</div>
+      <div class="c-g" style="font-size:22px">더 똑똑한 에이전트</div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:8px"><span class="st">★</span><div>
+    <h2>메모리의 종류</h2><span class="wavy" data-w="185" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;gap:12px;margin-top:2px">
+    <div class="box bx-b" style="flex:1;padding:0">
+      <div class="center" style="background:#eaf2ff;padding:4px;border-radius:11px 11px 0 0;font-size:21px" class2="c-b">
+        <span class="c-b">1. 단기 메모리 (STM)</span></div>
+      <div style="padding:6px 12px 6px;border-top:2px solid var(--blue);position:relative">
+        <ul class="mini" style="padding-right:20px">
+          <li class="b">현재 대화나 작업 중의 정보를 저장합니다.</li>
+          <li class="b">용량이 제한적입니다.</li>
+          <li class="b">최근 메시지·단계를 추적하는 데 씁니다.</li>
+          <li class="b">예 : 대화 중의 채팅 기록.</li>
+        </ul>
+        <img class="d" src="doodles/chat.png" style="position:absolute;right:8px;bottom:4px;height:46px">
+      </div>
+    </div>
+    <div class="box bx-g" style="flex:1;padding:0">
+      <div class="center" style="background:#edfaf0;padding:4px;border-radius:11px 11px 0 0;font-size:21px">
+        <span class="c-g">2. 장기 메모리 (LTM)</span></div>
+      <div style="padding:6px 12px 6px;border-top:2px solid var(--green);position:relative">
+        <ul class="mini" style="padding-right:70px">
+          <li class="g">정보를 오랫동안 저장합니다.</li>
+          <li class="g">서로 다른 세션에 걸쳐 사용할 수 있습니다.</li>
+          <li class="g">보통 외부 데이터베이스나 벡터 스토어에 저장됩니다.</li>
+          <li class="g">예 : 사용자 선호, 과거 주문, 지식 베이스.</li>
+        </ul>
+        <img class="d" src="doodles/db_purple.png" style="position:absolute;right:6px;bottom:4px;height:54px">
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:8px"><span class="st">★</span><div>
+    <h2>STM vs LTM</h2><span class="wavy" data-w="185" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;align-items:flex-start;gap:8px">
+   <table class="stm" style="flex:1">
+    <tr><th style="width:170px"><span class="c-p">항목</span></th>
+        <th><span class="c-b">단기 메모리</span></th><th><span class="c-g">장기 메모리</span></th></tr>
+    <tr><td><span class="c-p">목적</span></td><td>현재 맥락 처리</td><td>미래 사용을 위한 지식 저장</td></tr>
+    <tr><td><span class="c-p">지속 시간</span></td><td>일시적 (분 / 대화 단위)</td><td>영구적 (일, 월, 년)</td></tr>
+    <tr><td><span class="c-p">용량</span></td><td>제한적</td><td>매우 큼 (확장 가능)</td></tr>
+    <tr><td><span class="c-p">저장 위치</span></td><td>인메모리 (모델 / 세션 내)</td><td>외부 (DB, 벡터 스토어, 디스크)</td></tr>
+    <tr><td><span class="c-p">예시</span></td><td>채팅 메시지, 최근 단계</td><td>사용자 프로필, 문서, 선호</td></tr>
+   </table>
+   <img class="d" src="doodles/bulb_r.png" style="height:70px;flex:none;margin-top:8px">
+  </div>
+
+  <div style="display:flex;gap:16px;margin-top:2px">
+    <div style="flex:1">
+      <div class="sec" style="margin-top:8px"><span class="st">★</span><div>
+        <h2 style="font-size:24px">메모리는 어떻게 작동하나?</h2><span class="wavy" data-w="320" data-c="#2452d6" data-amp="2.4" data-step="10"></span></div></div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1">
+          <p class="mini" style="margin:5px 0;font-size:15.4px;white-space:nowrap"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px">1</span> 입력을 받습니다.</p>
+          <p class="mini" style="margin:5px 0;font-size:15.4px;white-space:nowrap"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px;border-color:var(--pink);color:var(--pink)">2</span> 맥락을 위해 STM을 확인합니다.</p>
+          <p class="mini" style="margin:5px 0;font-size:15.4px;white-space:nowrap"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px;border-color:var(--green);color:var(--green)">3</span> 필요시 LTM에서 정보를 가져옵니다.</p>
+          <p class="mini" style="margin:5px 0;font-size:15.4px;white-space:nowrap"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px;border-color:var(--purple);color:var(--purple)">4</span> 메모리로 사고하고 행동합니다.</p>
+          <p class="mini" style="margin:5px 0;font-size:15.4px;white-space:nowrap"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px;border-color:var(--orange);color:var(--orange)">5</span> 새 정보를 메모리에 저장합니다.</p>
+        </div>
+        <div style="flex:none;width:186px;position:relative;padding:6px 0">
+          <div style="position:absolute;left:0;top:2px;bottom:2px;right:0;border:1.8px dashed #888;border-radius:90px/40px"></div>
+          <div style="position:relative;z-index:2;text-align:center;line-height:1">
+            <div class="box bx-b tint-b center" style="padding:2px 6px;font-size:16px;margin:2px 40px 0"><span class="c-b">입력</span></div>
+            <div style="font-size:15px;color:#111">↓</div>
+            <div class="box bx-k tint-k center" style="padding:1px 6px;font-size:16px;margin:0 24px"><span class="c-k">STM 확인</span><br><span style="font-size:13px">(맥락)</span></div>
+            <div style="font-size:15px;color:#111">↓</div>
+            <div class="box bx-g tint-g center" style="padding:1px 6px;font-size:15px;margin:0 10px"><span class="c-g">LTM 조회</span><br><span style="font-size:13px">(필요시)</span></div>
+            <div style="font-size:15px;color:#111">↓</div>
+            <div class="box bx-v tint-v center" style="padding:2px 6px;font-size:16px;margin:0 26px"><span class="c-p">사고 &amp; 행동</span></div>
+            <div style="font-size:15px;color:#111">↓</div>
+            <div class="box bx-o tint-o center" style="padding:2px 6px;font-size:16px;margin:0 14px"><span class="c-o">메모리에 저장</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;border-left:2px dashed #bbb;padding-left:16px">
+      <div class="sec" style="margin-top:8px"><span class="st">★</span><div>
+        <h2 style="font-size:24px">장기 메모리는 어디에 저장되나?</h2><span class="wavy" data-w="360" data-c="#2452d6" data-amp="2.4" data-step="10"></span></div></div>
+      <div class="box dash bx-v" style="padding:8px 12px;position:relative">
+        <ul class="mini" style="padding-right:80px">
+          <li class="v">데이터베이스 (SQL / NoSQL)</li>
+          <li class="v">벡터 데이터베이스 (Pinecone, Weaviate, Chroma, FAISS 등)</li>
+          <li class="v">파일 / 문서</li>
+          <li class="v">클라우드 스토리지</li>
+        </ul>
+        <img class="d" src="doodles/cloud_db.png" style="position:absolute;right:8px;top:14px;height:76px">
+      </div>
+      <div class="sec" style="margin-top:9px"><span class="st">★</span><div>
+        <h2 style="font-size:23px">메모리가 에이전트를 더 좋게 만드는 이유</h2><span class="wavy" data-w="430" data-c="#2452d6" data-amp="2.4" data-step="10"></span></div></div>
+      <div style="position:relative">
+        <ul class="chk mini" style="padding-left:6px;padding-right:84px">
+          <li>사용자 선호를 기억합니다.</li>
+          <li>일관되고 적절한 답변을 제공합니다.</li>
+          <li>과거 상호작용에서 학습합니다.</li>
+          <li>개인화와 사용자 경험을 개선합니다.</li>
+          <li>복잡한 멀티턴 작업이 가능해집니다.</li>
+        </ul>
+        <img class="d" src="doodles/trophy.png" style="position:absolute;right:2px;top:14px;height:76px">
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;margin-top:4px;display:flex;align-items:center">
+    <div class="cloud" data-c="#e8b820" data-f="#fffcec" data-r="14" style="position:relative;flex:1;padding:9px 22px;display:flex;align-items:center;gap:14px">
+      <img class="d ct" src="doodles/star_pink.png" style="height:40px;flex:none">
+      <div class="ct" style="font-size:21px">좋은 메모리는 AI 에이전트를 <span class="c-k">잘 잊는 봇</span>에서 <span class="c-o">믿음직한 동료</span>로 바꿔 놓습니다.</div>
+    </div>
+    <img class="d" src="doodles/heart.png" style="height:44px;flex:none;margin-left:8px">
+  </div>
+
+ </div>
+</div>
+<script src="helpers.js"></script></body></html>

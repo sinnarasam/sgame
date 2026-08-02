@@ -1,0 +1,145 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.page .sec{margin-top:11px;margin-bottom:5px}
+.sbox{flex:1;border:2px solid;border-radius:12px;background:#fff;padding:6px 8px}
+.sbox .h{font-size:18px;text-align:center;line-height:1.15;min-height:22px}
+.sbox p{font-size:16.5px;line-height:1.32;margin-top:4px}
+.mini{font-size:18px;line-height:1.38}
+</style></head><body>
+<div class="page">
+ <div class="marg a"></div><div class="marg b"></div>
+ <div class="toprule a"></div><div class="toprule b"></div>
+ <div class="pageno">페이지 <b>7</b></div>
+ <div class="body">
+
+  <div class="h1wrap"><h1>AI 에이전트의 계획과 추론</h1>
+    <img class="d" src="doodles/robot.png" style="position:absolute;left:660px;top:0;height:92px">
+    <span class="wavy" data-w="640" data-c="#dc2733" data-amp="3.5" data-step="13"></span></div>
+
+  <div style="position:relative">
+    <div class="sticky pink" style="position:absolute;right:14px;top:8px;width:232px;padding:14px 14px 12px">
+      <div class="c-k" style="font-size:19px">큰 목표</div>
+      <div class="ar">↓</div>
+      <div class="c-g" style="font-size:19px">작은 단계로 분해</div>
+      <div class="ar">↓</div>
+      <div class="c-b" style="font-size:19px">행동</div>
+      <div class="ar">↓</div>
+      <div class="c-p" style="font-size:19px">목표 달성! <img class="d" src="doodles/star_pink.png" style="height:22px;vertical-align:-4px"></div>
+    </div>
+    <div class="sec" style="margin-top:6px"><span class="st">★</span><div>
+      <h2>계획이란?</h2><span class="uline" data-w="170" data-c="#2452d6"></span></div></div>
+    <div style="padding-left:26px;max-width:700px">
+      <p>계획은 에이전트가 큰 목표를 <span class="c-k">더 작은 단계</span>로 나누고</p>
+      <p><span class="c-g">최적의 순서</span>를 결정하는 능력입니다.</p>
+    </div>
+
+    <div class="sec"><span class="st">★</span><div>
+      <h2>에이전트는 어떻게 추론하고 계획하나</h2><span class="wavy" data-w="480" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  </div>
+
+  <div style="position:relative">
+   <div style="display:flex;gap:5px;align-items:stretch">
+    <div style="flex:1"><div class="center" style="margin-bottom:3px"><span class="num" style="display:inline-flex;width:28px;height:28px;font-size:17px">1</span></div>
+      <div class="sbox" style="border-color:var(--blue)"><div class="h c-b">목표 이해</div>
+        <p>사용자 요청을 읽고 이해합니다.</p></div></div>
+    <span class="arw" data-w="24" style="align-self:flex-start;margin-top:66px"></span>
+    <div style="flex:1"><div class="center" style="margin-bottom:3px"><span class="num" style="display:inline-flex;width:28px;height:28px;font-size:17px;border-color:var(--pink);color:var(--pink)">2</span></div>
+      <div class="sbox" style="border-color:var(--pink)"><div class="h c-k">작업 분해</div>
+        <p>목표를 작고 다루기 쉬운 작업으로 나눕니다.</p></div></div>
+    <span class="arw" data-w="24" style="align-self:flex-start;margin-top:66px"></span>
+    <div style="flex:1"><div class="center" style="margin-bottom:3px"><span class="num" style="display:inline-flex;width:28px;height:28px;font-size:17px;border-color:var(--green);color:var(--green)">3</span></div>
+      <div class="sbox" style="border-color:var(--green)"><div class="h c-g">행동 선택</div>
+        <p>현재 작업에 가장 알맞은 행동·도구를 고릅니다.</p></div></div>
+    <span class="arw" data-w="24" style="align-self:flex-start;margin-top:66px"></span>
+    <div style="flex:1"><div class="center" style="margin-bottom:3px"><span class="num" style="display:inline-flex;width:28px;height:28px;font-size:17px;border-color:var(--purple);color:var(--purple)">4</span></div>
+      <div class="sbox" style="border-color:var(--purple)"><div class="h c-p">실행</div>
+        <p>도구를 쓰거나 환경에서 행동합니다.</p></div></div>
+    <span class="arw" data-w="24" style="align-self:flex-start;margin-top:66px"></span>
+    <div style="flex:1"><div class="center" style="margin-bottom:3px"><span class="num" style="display:inline-flex;width:28px;height:28px;font-size:17px;border-color:var(--orange);color:var(--orange)">5</span></div>
+      <div class="sbox" style="border-color:var(--orange)"><div class="h c-o">결과 관찰</div>
+        <p>행동의 출력이나 피드백을 확인합니다.</p></div></div>
+    <span class="arw" data-w="24" style="align-self:flex-start;margin-top:66px"></span>
+    <div style="flex:1"><div class="center" style="margin-bottom:3px"><span class="num" style="display:inline-flex;width:28px;height:28px;font-size:17px">6</span></div>
+      <div class="sbox" style="border-color:var(--blue)"><div class="h c-b" style="white-space:nowrap">필요시 재계획</div>
+        <p>끝나지 않았다면 계획을 조정해 다시 시도합니다.</p></div></div>
+   </div>
+   <div style="position:relative;height:52px;margin-top:0">
+     <svg width="100%" height="52" viewBox="0 0 954 52" preserveAspectRatio="none" style="display:block">
+       <path d="M62 2 L62 30 Q62 42 76 42 L340 42" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+       <path d="M56 15 L62 2 L68 15 Z" fill="#111"/>
+       <path d="M892 2 L892 30 Q892 42 878 42 L614 42" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+       <path d="M886 15 L892 2 L898 15 Z" fill="#111"/>
+     </svg>
+     <div class="cloud" data-c="#e8b820" data-f="#fffcec" data-r="12" style="position:absolute;left:34%;right:34%;top:14px;padding:6px 16px">
+       <div class="ct center" style="font-size:19px">목표가 달성될 때까지 반복</div></div>
+   </div>
+  </div>
+
+  <div class="sec" style="margin-top:2px"><span class="st">★</span><div>
+    <h2>예시 : 주제 조사하기</h2><span class="wavy" data-w="300" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;gap:4px;align-items:flex-start;margin-top:2px">
+    <div style="flex:1;text-align:center"><img class="d" src="doodles/magnifier.png" style="height:74px">
+      <p class="tiny" style="text-align:left;margin-top:4px"><span class="c-n">목표 :</span> AI가 교육에 미치는 영향을 조사.</p></div>
+    <span class="arw" data-w="26" style="align-self:flex-start;margin-top:32px"></span>
+    <div style="flex:1;text-align:center"><img class="d" src="doodles/checklist.png" style="height:74px">
+      <p class="tiny" style="text-align:left;margin-top:4px"><span class="c-n">계획 :</span> 정보 검색, 출처 수집, 요약, 보고서 작성.</p></div>
+    <span class="arw" data-w="26" style="align-self:flex-start;margin-top:32px"></span>
+    <div style="flex:1;text-align:center"><img class="d" src="doodles/globe.png" style="height:74px">
+      <p class="tiny" style="text-align:left;margin-top:4px"><span class="c-n">행동 :</span> 웹 검색 도구로 기사를 찾음.</p></div>
+    <span class="arw" data-w="26" style="align-self:flex-start;margin-top:32px"></span>
+    <div style="flex:1;text-align:center"><img class="d" src="doodles/book.png" style="height:74px">
+      <p class="tiny" style="text-align:left;margin-top:4px"><span class="c-n">관찰 :</span> 기사를 읽고 핵심을 추출.</p></div>
+    <span class="arw" data-w="26" style="align-self:flex-start;margin-top:32px"></span>
+    <div style="flex:1;text-align:center"><img class="d" src="doodles/refresh.png" style="height:70px">
+      <p class="tiny" style="text-align:left;margin-top:4px"><span class="c-n">재계획 :</span> 자료가 더 필요 → 특정 지점 재검색.</p></div>
+    <span class="arw" data-w="26" style="align-self:flex-start;margin-top:32px"></span>
+    <div style="flex:1;text-align:center"><img class="d" src="doodles/doc_check.png" style="height:74px">
+      <p class="tiny" style="text-align:left;margin-top:4px"><span class="c-n">결과 :</span> 상세한 최종 보고서 완성!</p></div>
+  </div>
+
+  <div style="border-top:2px dashed #b39ddb;margin-top:12px;padding-top:4px;display:flex;gap:14px">
+    <div style="flex:1;border-right:2px dashed #e88bb8;padding-right:12px">
+      <div class="sec"><span class="st">★</span><div>
+        <h2 style="font-size:26px">사용되는 추론 기법</h2><span class="wavy" data-w="270" data-c="#2452d6" data-amp="2.4" data-step="10"></span></div></div>
+      <div style="position:relative">
+        <ul class="mini" style="padding-right:86px">
+          <li class="g"><span class="c-g">생각의 사슬 (CoT)</span> : 단계별로 사고합니다.</li>
+          <li><span class="c-k">셀프 애스크</span> : 복잡한 문제를 풀기 위해 하위 질문을 던집니다.</li>
+          <li class="v"><span class="c-p">ReAct (추론 + 행동)</span> : 다음 행동을 추론한 뒤 행동합니다.</li>
+          <li class="o"><span class="c-o">리플렉션</span> : 결과를 돌아보고 실수에서 배워 개선합니다.</li>
+        </ul>
+        <img class="d" src="doodles/thoughtcloud.png" style="position:absolute;right:10px;top:-2px;height:44px">
+        <img class="d" src="doodles/question.png" style="position:absolute;right:34px;top:44px;height:38px">
+        <img class="d" src="doodles/gear_blue.png" style="position:absolute;right:26px;top:88px;height:40px">
+        <img class="d" src="doodles/mirror.png" style="position:absolute;right:30px;top:134px;height:46px">
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="sec"><span class="st">★</span><div>
+        <h2 style="font-size:26px">핵심 정리</h2><span class="wavy" data-w="150" data-c="#2452d6" data-amp="2.4" data-step="10"></span></div></div>
+      <div style="position:relative">
+        <ul class="chk mini" style="padding-left:4px;padding-right:70px">
+          <li>계획은 에이전트가 복잡한 다단계 작업을 처리하도록 돕습니다.</li>
+          <li>추론은 매 단계에서 현명한 결정을 내리게 합니다.</li>
+          <li>관찰 → 학습 → 재계획 루프가 에이전트를 적응적으로 만듭니다.</li>
+          <li>좋은 계획 + 추론 = 신뢰할 수 있고 지능적인 에이전트.</li>
+        </ul>
+        <img class="d" src="doodles/target.png" style="position:absolute;right:0px;bottom:-6px;height:78px">
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;margin-top:10px;display:flex;align-items:center">
+    <div class="box tint-y" style="border:2px dashed #e8b820;border-radius:16px;flex:1;padding:9px 16px;display:flex;align-items:center;gap:12px">
+      <img class="d" src="doodles/bulb_sm.png" style="height:64px;flex:none">
+      <div>
+        <p class="small"><span class="c-o">기억하세요 :</span> AI 에이전트는 <span class="c-n">아는 것</span>이 전부가 아니라,</p>
+        <p class="small">끊임없이 <span class="c-k">사고</span>하고 <span class="c-g">계획</span>하고 <span class="c-p">행동</span>하며 <span class="c-o">학습</span>하는 것입니다.</p>
+      </div>
+      <img class="d" src="doodles/star_y.png" style="height:44px;flex:none;margin-left:auto">
+    </div>
+  </div>
+
+ </div>
+</div>
+<script src="helpers.js"></script></body></html>

@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>
+
+<div class="page">
+ <div class="marg a"></div><div class="marg b"></div>
+ <div class="toprule a"></div><div class="toprule b"></div>
+ <div class="pageno">페이지 <b>1</b></div>
+ <div class="body">
+
+  <div class="h1wrap" style="position:relative">
+    <h1>AI 에이전트 — 입문</h1>
+    <img class="d" src="doodles/robot.png" style="position:absolute;right:6px;top:2px;height:104px">
+    <span class="wavy" data-w="690" data-c="#dc2733" data-amp="3.5" data-step="13"></span>
+  </div>
+
+  <div class="sec"><span class="st">★</span><div>
+    <h2>AI 에이전트란?</h2><span class="uline" data-w="230" data-c="#e0397f"></span></div></div>
+  <div style="display:flex;gap:6px;align-items:flex-start">
+    <img class="d" src="doodles/bulb.png" style="height:112px;margin-top:2px;flex:none">
+    <p style="padding-top:6px">AI 에이전트는 환경을 <span class="c-p">인지</span>하고, <span class="c-p">의사결정</span>을 내리고, <span class="c-p">행동</span>을 취하며, 그 결과로부터 <span class="c-b">학습</span>하여 <span class="hl">특정 목표를 달성하는</span> 자율 시스템입니다.</p>
+  </div>
+
+  <div class="sec"><span class="st">★</span><div>
+    <h2>에이전트 vs 일반 AI / 챗봇</h2><span class="uline" data-w="400" data-c="#7b3fe0"></span></div></div>
+  <div class="box bx-n" style="padding:0;display:flex">
+    <div style="flex:1;border-right:2px solid var(--navy)">
+      <div class="center" style="padding:8px 0 4px"><span style="background:#fdeef5;border:1.6px solid var(--pink);border-radius:16px;padding:4px 18px;font-size:22px;color:#7a2b52">일반 AI / 챗봇</span></div>
+      <div style="border-top:1.6px solid var(--navy);padding:8px 12px 10px">
+        <ul class="small">
+          <li>질문에 <span class="ul">답하기만</span> 함</li>
+          <li>과거 기억이 없음 (또는 제한적)</li>
+          <li>실제 세계의 행동은 불가</li>
+          <li>다음 단계마다 사람이 필요</li>
+          <li>예 : 질문에 답하는 ChatGPT</li>
+        </ul>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="center" style="padding:8px 0 4px"><span style="background:#f0fbf2;border:1.6px solid var(--green);border-radius:16px;padding:4px 18px;font-size:22px;color:#186b39">AI 에이전트</span></div>
+      <div style="border-top:1.6px solid var(--navy);padding:8px 12px 10px">
+        <ul class="small">
+          <li class="g">목표를 향해 능동적으로 일함</li>
+          <li class="g">맥락을 기억하고 학습함</li>
+          <li class="g">도구를 사용해 행동할 수 있음</li>
+          <li class="g">독립적으로 작동 가능</li>
+          <li class="g">예 : 항공권 예약, 이메일 발송,<br><span style="padding-left:22px">자료 검색 및 요약</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec g"><span class="st">★</span><div>
+    <h2>핵심 개념</h2><span class="uline" data-w="150" data-c="#128a3c"></span></div></div>
+  <div style="position:relative;margin-left:36px"><div class="row" style="align-items:flex-start">
+    <div style="flex:1">
+      <div class="box bx-b tint-b center" style="height:96px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:24px" class="c-b">인지</div><div class="small">(환경 관찰)</div></div>
+      <div class="center"><img class="d" src="doodles/eye.png" style="height:34px;margin-top:5px"></div>
+    </div>
+    <span class="arw" data-w="34"></span>
+    <div style="flex:1">
+      <div class="box bx-k tint-k center" style="height:96px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:24px" class="c-k">사고</div><div class="small">(추론 &amp; 계획)</div></div>
+      <div class="center"><img class="d" src="doodles/brain.png" style="height:40px;margin-top:3px"></div>
+    </div>
+    <span class="arw" data-w="34"></span>
+    <div style="flex:1">
+      <div class="box bx-g tint-g center" style="height:96px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:24px" class="c-g">행동</div><div class="small">(실행)</div></div>
+      <div class="center"><img class="d" src="doodles/lightning.png" style="height:40px;margin-top:3px"></div>
+    </div>
+    <span class="arw" data-w="34"></span>
+    <div style="flex:1">
+      <div class="box bx-v tint-v center" style="height:96px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:24px" class="c-p">학습</div><div class="small">(결과로부터 개선)</div></div>
+      <div class="center"><img class="d" src="doodles/chartbar.png" style="height:40px;margin-top:3px"></div>
+    </div>
+  </div>
+  <svg width="100%" height="46" style="display:block;margin-top:-4px" viewBox="0 0 900 46" preserveAspectRatio="none">
+    <path d="M886 2 L886 34 Q886 42 876 42 L36 42 Q26 42 26 34 L26 16" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M20 24 L26 10 L32 24 Z" fill="#111"/>
+  </svg>
+  </div>
+
+  <div class="sec o"><span class="st">★</span><div>
+    <h2>실생활 예시</h2><span class="uline" data-w="180" data-c="#f0691a"></span></div></div>
+  <div style="display:flex;gap:8px;align-items:flex-start">
+    <img class="d" src="doodles/suitcase_globe.png" style="height:132px;flex:none;margin-top:6px">
+    <div style="padding-top:4px">
+      <p class="center">AI 여행 에이전트에게 이렇게 요청합니다 :</p>
+      <p class="center c-b" style="margin:2px 0">「 15,000루피 이하로 마날리 3일 여행을 계획해 줘. 」</p>
+      <p>에이전트가 항공편·호텔·날씨를 검색해 일정을 만들고, 예약까지 마친 뒤 계획을 공유합니다 — <span class="ul">전부 스스로.</span></p>
+    </div>
+    <img class="d" src="doodles/heart.png" style="height:44px;flex:none;align-self:flex-end">
+  </div>
+
+  <div class="cloudwrap" style="margin-top:8px;position:relative;display:flex;align-items:center">
+    <div class="cloud" data-c="#2452d6" data-f="#f7faff" data-r="15" style="position:relative;flex:1;padding:14px 60px 14px 40px">
+      <div class="ct center" style="font-size:23px">요컨대, <span class="c-b">AI 에이전트</span>는 스스로 <span class="c-k">생각</span>하고 <span class="c-g">행동</span>하며 <span class="c-p">학습</span>하는 <span class="c-r">목표 지향적</span> 자율 시스템입니다.</div>
+      <img class="d" src="doodles/star_y.png" style="position:absolute;right:10px;bottom:4px;height:52px;z-index:3">
+    </div>
+  </div>
+
+ </div>
+</div>
+<script src="helpers.js"></script></body></html>

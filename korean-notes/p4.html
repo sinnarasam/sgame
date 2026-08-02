@@ -1,0 +1,97 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.trow{display:flex;border-radius:13px;border:2px solid;background:#fff;margin-top:11px;overflow:hidden}
+.trow>div{padding:9px 13px}
+.c1{width:290px;flex:none;display:flex;align-items:center;gap:8px;border-right:2px solid}
+.c2{width:352px;flex:none;border-right:2px solid}
+.c3{flex:1}
+.tname{font-size:23px;line-height:1.2}
+.qcol{flex:1;padding:0 6px;text-align:center}
+</style></head><body>
+<div class="page">
+ <div class="marg a"></div><div class="marg b"></div>
+ <div class="toprule a"></div><div class="toprule b"></div>
+ <div class="pageno">페이지 <b>4</b></div>
+ <div class="body">
+
+  <div class="h1wrap"><h1>AI 에이전트의 유형</h1>
+    <img class="d" src="doodles/robot.png" style="position:absolute;left:600px;top:0;height:96px">
+    <span class="wavy" data-w="560" data-c="#dc2733" data-amp="3.5" data-step="13"></span></div>
+
+  <div class="sec"><span class="st">★</span><div>
+    <p>AI 에이전트는 <span class="c-p">의사결정</span> 방식과 <span class="c-g">목표</span> 달성 방식에 따라<br>다양하게 설계될 수 있습니다.</p></div></div>
+
+  <div class="trow" style="border-color:var(--blue)">
+    <div class="c1" style="border-color:var(--blue)"><div class="tname c-b">1. 단순 반사<br>에이전트</div>
+      <img class="d" src="doodles/bulb_sm.png" style="height:66px"></div>
+    <div class="c2" style="border-color:var(--blue)"><p class="small">현재 <span class="c-b">입력</span>이나 상황만을 기준으로 조건–행동 규칙에 따라 결정합니다.</p></div>
+    <div class="c3"><p class="small c-b">예 :</p><p class="small">온도조절기 — 온도가 30°C를 넘으면 에어컨을 켠다.</p></div>
+  </div>
+
+  <div class="trow" style="border-color:var(--pink)">
+    <div class="c1" style="border-color:var(--pink)"><div class="tname c-k">2. 모델 기반<br>반사 에이전트</div>
+      <img class="d" src="doodles/brain.png" style="height:50px"></div>
+    <div class="c2" style="border-color:var(--pink)"><p class="small">세계에 대한 <span class="c-k">내부 모델</span>(메모리)을 유지해 부분 관측을 처리하고 결과를 예측합니다.</p></div>
+    <div class="c3"><p class="small c-k">예 :</p><p class="small">로봇청소기가 집 안의 지도를 기억한다.</p></div>
+  </div>
+
+  <div class="trow" style="border-color:var(--green)">
+    <div class="c1" style="border-color:var(--green)"><div class="tname c-g">3. 목표 기반<br>에이전트</div>
+      <img class="d" src="doodles/target.png" style="height:64px"></div>
+    <div class="c2" style="border-color:var(--green)"><p class="small"><span class="c-g">특정 목표</span>를 달성하기 위해 행동합니다. 목표로 이어지는 단계를 계획하고 선택합니다.</p></div>
+    <div class="c3"><p class="small c-g">예 :</p><p class="small">GPS 내비게이션 — 목적지에 도착한다.</p></div>
+  </div>
+
+  <div class="trow" style="border-color:var(--purple)">
+    <div class="c1" style="border-color:var(--purple)"><div class="tname c-p">4. 효용 기반<br>에이전트</div>
+      <img class="d" src="doodles/scales.png" style="height:62px"></div>
+    <div class="c2" style="border-color:var(--purple)"><p class="small">목표 달성만이 아니라 <span class="c-p">“효용”</span> 또는 만족도를 극대화하는 행동을 선택합니다.</p></div>
+    <div class="c3"><p class="small c-p">예 :</p><p class="small">음식 배달 앱 — 가장 빠른 경로와 최고의 경험을 선택한다.</p></div>
+  </div>
+
+  <div class="trow" style="border-color:var(--orange)">
+    <div class="c1" style="border-color:var(--orange)"><div class="tname c-o">5. 학습<br>에이전트</div>
+      <img class="d" src="doodles/chartup_sm.png" style="height:62px"></div>
+    <div class="c2" style="border-color:var(--orange)"><p class="small">경험과 피드백으로부터 <span class="c-o">학습</span>하여 시간이 지날수록 성능이 향상됩니다.</p></div>
+    <div class="c3"><p class="small c-o">예 :</p><p class="small">피드백에 따라 점점 좋아지는 추천 시스템.</p></div>
+  </div>
+
+  <div class="sec"><span class="st">★</span><div>
+    <h2>한눈에 비교</h2><span class="wavy" data-w="185" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;margin-top:2px">
+    <div class="qcol"><div class="c-b" style="font-size:20px">단순 반사</div>
+      <div style="height:62px;display:flex;align-items:center;justify-content:center"><img class="d" src="doodles/bulb_sm.png" style="height:58px"></div>
+      <p class="tiny">메모리 없음<br>규칙을 따름<br>지금 이 순간만</p></div>
+    <div style="border-left:2px dashed var(--pink)"></div>
+    <div class="qcol"><div class="c-k" style="font-size:20px">모델 기반 반사</div>
+      <div style="height:62px;display:flex;align-items:center;justify-content:center"><img class="d" src="doodles/brain.png" style="height:44px"></div>
+      <p class="tiny">메모리 있음<br>상황을 더 잘<br>이해함</p></div>
+    <div style="border-left:2px dashed var(--pink)"></div>
+    <div class="qcol"><div class="c-g" style="font-size:20px">목표 기반</div>
+      <div style="height:62px;display:flex;align-items:center;justify-content:center"><img class="d" src="doodles/target.png" style="height:58px"></div>
+      <p class="tiny">목표를 앎<br>단계를 계획<br>목표에 도달</p></div>
+    <div style="border-left:2px dashed var(--pink)"></div>
+    <div class="qcol"><div class="c-p" style="font-size:20px">효용 기반</div>
+      <div style="height:62px;display:flex;align-items:center;justify-content:center"><img class="d" src="doodles/scales.png" style="height:56px"></div>
+      <p class="tiny">최선의 선택<br>이익 극대화<br>목표만이 아님</p></div>
+    <div style="border-left:2px dashed var(--pink)"></div>
+    <div class="qcol"><div class="c-o" style="font-size:20px">학습 에이전트</div>
+      <div style="height:62px;display:flex;align-items:center;justify-content:center"><img class="d" src="doodles/chartup_sm.png" style="height:56px"></div>
+      <p class="tiny">데이터로 학습<br>시간이 갈수록 개선<br>더 똑똑해짐</p></div>
+  </div>
+
+  <div class="sec"><span class="st">★</span><div>
+    <h2>핵심 정리</h2><span class="wavy" data-w="160" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <img class="d" src="doodles/star_big2.png" style="height:92px;flex:none">
+    <div style="flex:1">
+      <p><span class="c-b">단순 반사</span> → <span class="c-k">모델 기반</span> → <span class="c-g">목표 기반</span> → <span class="c-p">효용 기반</span> →</p>
+      <p><span class="c-o">학습 에이전트</span>로 갈수록 에이전트는 더 <span class="hl">지능적</span>이고,</p>
+      <p><span class="hl">적응적</span>이며 현실의 <span class="hl">복잡성</span>을 다룰 수 있게 됩니다.</p>
+    </div>
+    <img class="d" src="doodles/brain_big.png" style="height:96px;flex:none;margin-right:18px">
+  </div>
+
+ </div>
+</div>
+<script src="helpers.js"></script></body></html>

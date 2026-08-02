@@ -1,0 +1,135 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.page .sec{margin-top:9px;margin-bottom:4px}
+.page .body{zoom:.955}
+.lb{flex:1;border:2px solid;border-radius:13px;background:#fff;padding:8px 11px;position:relative}
+.lb .h{font-size:21px;line-height:1.15}
+.lb p{font-size:17.5px;line-height:1.36}
+.pb{flex:1;border:2px solid;border-radius:12px;background:#fff;padding:6px 8px;text-align:center}
+.pb .h{font-size:18px}
+.pb .ic{height:60px;display:flex;align-items:center;justify-content:center;margin:3px 0}
+.pb p{font-size:15.5px;line-height:1.3}
+.mini{font-size:16.6px;line-height:1.34}
+</style></head><body>
+<div class="page">
+ <div class="marg a"></div><div class="marg b"></div>
+ <div class="toprule a"></div><div class="toprule b"></div>
+ <div class="pageno">페이지 <b>9</b></div>
+ <div class="body">
+
+  <div class="h1wrap"><h1>AI 에이전트의 학습과 개선</h1>
+    <img class="d" src="doodles/robot.png" style="position:absolute;left:690px;top:-2px;height:90px">
+    <span class="wavy" data-w="670" data-c="#dc2733" data-amp="3.5" data-step="13"></span></div>
+
+  <div class="sec" style="margin-top:6px"><span class="st">★</span><div>
+    <h2>학습이 왜 중요한가?</h2><span class="wavy" data-w="285" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;align-items:flex-start">
+    <ul class="small" style="flex:1;padding-left:26px">
+      <li class="b">학습이 없으면 에이전트는 제자리에 머물며 <span class="c-k">실수</span>를 반복합니다.</li>
+      <li class="b">학습은 새로운 상황에 <span class="c-g">적응</span>하고 성능을 <span class="c-b">개선</span>하도록 돕습니다.</li>
+      <li class="b">시간이 지날수록 더 <span class="c-p">똑똑</span>하고 <span class="c-o">효율적</span>이며 <span class="c-k">신뢰</span>할 수 있게 됩니다.</li>
+    </ul>
+    <img class="d" src="doodles/robot_reading.png" style="height:128px;flex:none">
+    <div style="flex:none;width:180px;padding-left:6px">
+      <div class="c-k" style="font-size:21px">오늘 배우고,</div>
+      <div class="c-g" style="font-size:21px">내일 더 나아지자!</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="st">★</span><div>
+    <h2>AI 에이전트 학습의 유형</h2><span class="wavy" data-w="345" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;gap:9px">
+    <div class="lb" style="border-color:var(--blue)"><div class="h c-b">1. 지도 학습</div>
+      <p>라벨이 있는 예제로부터 학습합니다. 주어진 입력에 대한 올바른 출력을 예측합니다.</p>
+      <p style="margin-top:4px" class="c-b">예 :</p><p>이메일 스팸 탐지.</p>
+      <img class="d" src="doodles/spam_env.png" style="position:absolute;right:6px;bottom:4px;height:62px"></div>
+    <div class="lb" style="border-color:var(--green)"><div class="h c-g">2. 비지도 학습</div>
+      <p>라벨 없는 데이터에서 패턴을 찾습니다.</p>
+      <div style="text-align:center;margin:4px 0"><img class="d" src="doodles/segcircles.png" style="height:74px"></div>
+      <p class="c-g">예 :</p><p>고객 세분화.</p></div>
+    <div class="lb" style="border-color:var(--purple)"><div class="h c-p">3. 강화 학습</div>
+      <p>시행착오로 학습하며 좋은 행동에 보상을 받습니다.</p>
+      <p style="margin-top:4px" class="c-p">예 :</p><p>게임 플레이 에이전트.</p>
+      <img class="d" src="doodles/trophy.png" style="position:absolute;right:8px;bottom:4px;height:66px"></div>
+    <div class="lb" style="border-color:var(--orange)"><div class="h c-o">4. 전이 학습</div>
+      <p>한 작업에서 얻은 지식을 다른 작업에 활용합니다.</p>
+      <p style="margin-top:4px" class="c-o">예 :</p><p>언어 지식을 다른 작업에 사용.</p>
+      <img class="d" src="doodles/brain_arrows.png" style="position:absolute;right:6px;bottom:4px;height:62px"></div>
+  </div>
+
+  <div class="sec"><span class="st">★</span><div>
+    <h2>에이전트는 어떻게 학습하나 — 일반 과정</h2><span class="wavy" data-w="510" data-c="#2452d6" data-amp="2.6" data-step="10"></span></div></div>
+  <div style="display:flex;gap:5px;align-items:stretch">
+    <div class="pb" style="border-color:var(--blue)"><div class="h c-b">데이터 수집</div>
+      <div class="ic"><img class="d" src="doodles/db_purple.png" style="height:54px"></div>
+      <p>환경에서 데이터를 모읍니다.</p></div>
+    <span class="arw" data-w="22"></span>
+    <div class="pb" style="border-color:var(--green)"><div class="h c-g">데이터 처리</div>
+      <div class="ic"><img class="d" src="doodles/gears.png" style="height:50px"></div>
+      <p>정제·정리하고 준비합니다.</p></div>
+    <span class="arw" data-w="22"></span>
+    <div class="pb" style="border-color:var(--pink)"><div class="h c-k">모델 학습</div>
+      <div class="ic"><img class="d" src="doodles/brain_p10.png" style="height:52px"></div>
+      <p>알고리즘으로 패턴을 학습합니다.</p></div>
+    <span class="arw" data-w="22"></span>
+    <div class="pb" style="border-color:var(--purple)"><div class="h c-p">평가</div>
+      <div class="ic"><img class="d" src="doodles/clipboard.png" style="height:54px"></div>
+      <p>지표로 성능을 확인합니다.</p></div>
+    <span class="arw" data-w="22"></span>
+    <div class="pb" style="border-color:var(--orange)"><div class="h c-o">개선</div>
+      <div class="ic"><img class="d" src="doodles/chartup_sm.png" style="height:52px"></div>
+      <p>모델을 미세 조정하고 더 학습합니다.</p></div>
+    <span class="arw" data-w="22"></span>
+    <div class="pb" style="border-color:var(--blue)"><div class="h c-b">배포 &amp; 활용</div>
+      <div class="ic"><img class="d" src="doodles/robot_sm.png" style="height:52px"></div>
+      <p>개선된 에이전트를 현실에서 씁니다.</p></div>
+  </div>
+
+  <div style="display:flex;gap:14px;margin-top:2px">
+    <div style="flex:1;border-right:2px dashed #e88bb8;padding-right:14px">
+      <div class="sec"><span class="st">★</span><div>
+        <h2 style="font-size:25px">시간이 지날수록 개선되는 방법</h2><span class="wavy" data-w="380" data-c="#2452d6" data-amp="2.4" data-step="10"></span></div></div>
+      <div style="position:relative;padding-right:56px">
+        <p class="mini" style="margin:5px 0;border-bottom:1.4px dashed #b39ddb;padding-bottom:4px"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px">1</span> <span class="c-b">더 많은 데이터</span> → 경험이 늘어 학습이 좋아짐.</p>
+        <p class="mini" style="margin:5px 0;border-bottom:1.4px dashed #b39ddb;padding-bottom:4px"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px;border-color:var(--green);color:var(--green)">2</span> <span class="c-g">더 나은 알고리즘</span> → 학습이 빠르고 정확해짐.</p>
+        <p class="mini" style="margin:5px 0;border-bottom:1.4px dashed #b39ddb;padding-bottom:4px"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px;border-color:var(--pink);color:var(--pink)">3</span> <span class="c-k">피드백 &amp; 보상</span> → 올바른 피드백이 결정을 개선.</p>
+        <p class="mini" style="margin:5px 0;border-bottom:1.4px dashed #b39ddb;padding-bottom:4px"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px;border-color:var(--purple);color:var(--purple)">4</span> <span class="c-p">지속적인 학습</span> → 정기 학습으로 최신 상태 유지.</p>
+        <p class="mini" style="margin:5px 0"><span class="num" style="display:inline-flex;width:26px;height:26px;font-size:16px;vertical-align:-6px;border-color:var(--orange);color:var(--orange)">5</span> <span class="c-o">적응</span> → 새로운 환경·작업에 맞춰 조정.</p>
+        <img class="d" src="doodles/chartbar.png" style="position:absolute;right:2px;top:2px;height:36px">
+        <img class="d" src="doodles/bulb_sm.png" style="position:absolute;right:6px;top:48px;height:36px">
+        <img class="d" src="doodles/chat.png" style="position:absolute;right:2px;top:96px;height:32px">
+        <img class="d" src="doodles/refresh.png" style="position:absolute;right:8px;top:140px;height:34px">
+        <img class="d" src="doodles/globe.png" style="position:absolute;right:8px;top:186px;height:36px">
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="sec"><span class="st">★</span><div>
+        <h2 style="font-size:25px">학습의 어려움</h2><span class="wavy" data-w="215" data-c="#2452d6" data-amp="2.4" data-step="10"></span></div></div>
+      <div style="position:relative;padding-right:52px">
+        <ul class="mini">
+          <li><span class="c-k">잡음</span>·불완전한 데이터는 잘못된 학습을 부릅니다.</li>
+          <li class="g"><span class="c-g">과적합</span> — 학습 데이터에 지나치게 맞춰 현실에서 실패.</li>
+          <li class="b">학습에 높은 <span class="c-b">연산량</span>과 시간이 필요합니다.</li>
+          <li class="v">강화 학습의 <span class="c-p">보상</span> 설계는 까다롭습니다.</li>
+          <li class="o">데이터 <span class="c-o">편향</span>은 불공정한 에이전트를 만듭니다.</li>
+        </ul>
+        <img class="d" src="doodles/waveform.png" style="position:absolute;right:2px;top:0px;height:40px">
+        <img class="d" src="doodles/target.png" style="position:absolute;right:6px;top:52px;height:38px">
+        <img class="d" src="doodles/hourglass.png" style="position:absolute;right:12px;top:104px;height:40px">
+        <img class="d" src="doodles/gift.png" style="position:absolute;right:8px;top:152px;height:36px">
+        <img class="d" src="doodles/scales.png" style="position:absolute;right:6px;top:198px;height:38px">
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;margin-top:8px;display:flex;align-items:center">
+    <div class="box tint-y" style="border:2px dashed #e8b820;border-radius:16px;flex:1;padding:9px 18px;display:flex;align-items:center;gap:14px">
+      <img class="d" src="doodles/star_big2.png" style="height:56px;flex:none">
+      <div style="font-size:21px"><span class="c-o">학습</span>은 <span class="c-b">좋은</span> 에이전트를 <span class="c-g">훌륭하고</span> <span class="c-p">지능적인</span> 에이전트로 바꾸는 열쇠입니다.</div>
+      <img class="d" src="doodles/growth.png" style="height:60px;flex:none;margin-left:auto">
+    </div>
+  </div>
+
+ </div>
+</div>
+<script src="helpers.js"></script></body></html>
